@@ -67,4 +67,4 @@ src/app/
 
 - Para validar o estado de erro de forma explicita, pesquise por `__error__`.
 - As respostas teoricas do assessment estao em [docs/technical-assessment-answers.md](./docs/technical-assessment-answers.md).
-- A leitura fria do documento e do prompt esta consolidada em [docs/assessment-analysis.md](./docs/assessment-analysis.md).
+- A leitura fria do documento e do prompt esta consolidada em [docs/assessment-analysis.md](./docs/assessment-analysis.md)
