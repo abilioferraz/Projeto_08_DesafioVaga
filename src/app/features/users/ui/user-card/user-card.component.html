@@ -1,0 +1,28 @@
+<mat-card class="user-card">
+  <div class="user-card__avatar" aria-hidden="true">
+    <mat-icon>person</mat-icon>
+  </div>
+
+  <div class="user-card__content">
+    <div class="user-card__header">
+      <div class="user-card__identity">
+        <h2>{{ user().nome }}</h2>
+        <p>{{ user().email }}</p>
+      </div>
+
+      <button
+        type="button"
+        mat-icon-button
+        aria-label="Editar usuario"
+        (click)="onEdit()"
+      >
+        <mat-icon>edit</mat-icon>
+      </button>
+    </div>
+
+    <mat-chip-set aria-label="Metadados do usuario">
+      <mat-chip>{{ user().cpf }}</mat-chip>
+      <mat-chip>{{ user().tipoTelefone }} · {{ user().telefone }}</mat-chip>
+    </mat-chip-set>
+  </div>
+</mat-card>

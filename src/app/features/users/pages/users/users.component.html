@@ -1,0 +1,101 @@
+<mat-toolbar class="users-toolbar">
+  <button
+    type="button"
+    mat-icon-button
+    aria-label="Menu"
+    disabled
+  >
+    <mat-icon>menu</mat-icon>
+  </button>
+
+  <span class="users-toolbar__title">Usuarios</span>
+  <span class="users-toolbar__spacer"></span>
+
+  <mat-form-field class="users-toolbar__search" appearance="outline" subscriptSizing="dynamic">
+    <mat-label>Pesquisar por nome</mat-label>
+    <mat-icon matPrefix>search</mat-icon>
+    <input
+      matInput
+      type="search"
+      [formControl]="searchControl"
+      placeholder="Ex.: Giana"
+      autocomplete="off"
+    />
+  </mat-form-field>
+</mat-toolbar>
+
+<main class="users-page">
+  <section class="users-page__header">
+    <div>
+      <p class="users-page__overline">Usuarios cadastrados</p>
+      <h1>Listagem operacional com busca reativa</h1>
+      <p class="users-page__subtitle">
+        Estado local com Signals, validacoes tipadas e fluxo de cadastro/edicao pronto para demonstracao.
+      </p>
+    </div>
+
+    <div class="users-page__stats">
+      <span>Total</span>
+      <strong>{{ store.total() }}</strong>
+      <small>{{ store.visibleCountLabel() }}</small>
+    </div>
+  </section>
+
+  @if (store.loading()) {
+    <mat-progress-bar mode="indeterminate"></mat-progress-bar>
+  }
+
+  @if (store.error(); as errorMessage) {
+    <mat-card class="state-card state-card--error">
+      <div class="state-card__icon">
+        <mat-icon>error_outline</mat-icon>
+      </div>
+      <div class="state-card__content">
+        <h2>Falha ao carregar a listagem</h2>
+        <p>{{ errorMessage }}</p>
+      </div>
+      <button type="button" mat-stroked-button (click)="retry()">Tentar novamente</button>
+    </mat-card>
+  } @else if (store.isEmpty()) {
+    <mat-card class="state-card">
+      <div class="state-card__icon">
+        <mat-icon>group_off</mat-icon>
+      </div>
+      <div class="state-card__content">
+        <h2>Nenhum usuario encontrado</h2>
+        <p>Ajuste o termo de busca ou crie um novo cadastro.</p>
+      </div>
+    </mat-card>
+  } @else {
+    <section class="users-grid">
+      @for (user of store.users(); track trackByUserId($index, user)) {
+        <app-user-card
+          [user]="user"
+          (edit)="openEditDialog($event)"
+        ></app-user-card>
+      }
+    </section>
+
+    <mat-paginator
+      class="users-page__paginator"
+      [length]="store.total()"
+      [pageIndex]="store.pageIndex()"
+      [pageSize]="store.pageSize()"
+      [pageSizeOptions]="store.pageSizeOptions"
+      [showFirstLastButtons]="true"
+      (page)="onPageChange($event)"
+    ></mat-paginator>
+  }
+</main>
+
+<button
+  type="button"
+  mat-fab
+  color="warn"
+  class="users-page__fab"
+  aria-label="Adicionar usuario"
+  [disabled]="store.saving()"
+  (click)="openCreateDialog()"
+>
+  <mat-icon>add</mat-icon>
+</button>

@@ -1,0 +1,28 @@
+.user-form {
+  display: grid;
+  gap: 1rem;
+  min-width: min(42rem, 72vw);
+  padding-top: 0.5rem;
+}
+
+.user-form__row {
+  display: grid;
+  gap: 1rem;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.user-form__hint {
+  margin: 0;
+  color: #2967d2;
+  font-size: 0.88rem;
+}
+
+@media (max-width: 720px) {
+  .user-form {
+    min-width: auto;
+  }
+
+  .user-form__row {
+    grid-template-columns: 1fr;
+  }
+}
